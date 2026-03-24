@@ -4,5 +4,7 @@
 >
 > 目前仅适配QQ，效果参考下图
 
-[![card](https://github-qq-card.vercel.app/api/card?platform=qq&type=share_code&v=1u7AgcoPVC)](tencent://groupwpa/?subcmd=all&param=7B2267726F757055696E223A2231303930333936303730222C2274696D655374616D70223A313737343338393238323438322C22617574684B6579223A22793142543168433956486D5A334F546A7152556B6D66623242506B6E6B33744C5247713355686553454D43643055344C79494B724E4E4771636F343063746D56222C2261757468223A22227D&jump_from=)
+[![card](https://github-qq-card.vercel.app/api/card?platform=qq&type=share_code&v=1u7AgcoPVC)](https://qm.qq.com/q/1u7AgcoPVC)
 
+---
+> 可惜github不支持深链接了
