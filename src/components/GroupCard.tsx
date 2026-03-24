@@ -1,9 +1,8 @@
-// src/components/GroupCard.tsx
 import { StandardGroupData, ThemeConfig } from '@/core/types';
 import { BsTencentQq } from "react-icons/bs";
 
 interface GroupCardProps {
-    data: StandardGroupData;
+    data: StandardGroupData & { url?: string; memberAvatars?: string[] };
     theme: ThemeConfig;
     platform: string;
     simplify: boolean;
@@ -57,8 +56,11 @@ export const GroupCard = ({ data, theme, platform, simplify, backgroundUrl }: Gr
         );
     };
 
+    const Wrapper = data.url ? 'a' : 'div';
+
     return (
-        <div
+        <Wrapper
+            {...(data.url ? { href: data.url } : {})} // 注入跳转链接
             style={{
                 backgroundColor: theme.colors.background,
                 borderColor: theme.colors.border,
@@ -66,7 +68,10 @@ export const GroupCard = ({ data, theme, platform, simplify, backgroundUrl }: Gr
                 borderStyle: 'solid',
                 width: '400px',
                 height: 'auto',
-                padding: '16px'
+                padding: '16px',
+                textDecoration: 'none',
+                color: 'inherit',
+                display: 'flex',
             }}
             tw="flex flex-col rounded-lg relative"
         >
@@ -83,7 +88,26 @@ export const GroupCard = ({ data, theme, platform, simplify, backgroundUrl }: Gr
                         <span tw="text-lg font-bold tracking-tight" style={{ color: theme.colors.textPrimary }}>
                             {data.name}
                         </span>
+
                         <div tw="flex items-center mt-1 space-x-3 text-sm" style={{ color: theme.colors.textSecondary }}>
+
+                            {data.memberAvatars && data.memberAvatars.length > 0 && (
+                                <div tw="flex items-center">
+                                    {data.memberAvatars.map((avatar, idx) => (
+                                        <img
+                                            key={idx}
+                                            src={avatar.replace('http://', 'https://')}
+                                            tw="w-4 h-4 rounded-full"
+                                            style={{
+                                                marginLeft: idx > 0 ? '-6px' : '0',
+                                                border: `1.5px solid ${theme.colors.background}`,
+                                            }}
+                                            alt={''}
+                                        />
+                                    ))}
+                                </div>
+                            )}
+
                             {data.memberCount !== undefined && (
                                 <span tw="flex items-center">
                                     <svg tw="w-3 h-3 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -92,7 +116,9 @@ export const GroupCard = ({ data, theme, platform, simplify, backgroundUrl }: Gr
                                     {data.memberCount} 人
                                 </span>
                             )}
+
                             <span tw="flex items-center">
+                                <br></br>
                                 <svg tw="w-3 h-3 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 20l4-16m2 16l4-16M6 9h14M4 15h14" />
                                 </svg>
@@ -112,7 +138,7 @@ export const GroupCard = ({ data, theme, platform, simplify, backgroundUrl }: Gr
                                 <div
                                     key={idx}
                                     style={{ backgroundColor: theme.colors.tagBackground }}
-                                    tw="flex items-center rounded-lg px-3 py-1.5 mr-2 mb-2 shadow-sm"
+                                    tw="flex items-center rounded-lg px-3 py-1.5 mr-2 mb-2 shadow-sm" // ！！！没动！！！
                                 >
                                     <div tw="flex flex-col">
                                         <span tw="text-[10px] font-bold" style={{ color: tag.color || theme.colors.textPrimary }}>
@@ -128,6 +154,6 @@ export const GroupCard = ({ data, theme, platform, simplify, backgroundUrl }: Gr
                     </div>
                 )}
             </div>
-        </div>
+        </Wrapper>
     );
 };

@@ -10,7 +10,7 @@ export async function qqFetcher(params: RequestParams): Promise<StandardGroupDat
             id: v,
             name: group_name || 'QQ群聊',
             avatarUrl: `https://p.qlogo.cn/gh/${v}/${v}/`,
-            actionUrl: `tencent://groupwpa/?subcmd=all&param=${Buffer.from(`{"groupUin":"${v}"}`).toString('hex').toUpperCase()}`,
+            url: `tencent://groupwpa/?subcmd=all&param=${Buffer.from(`{"groupUin":"${v}"}`).toString('hex').toUpperCase()}`,
         };
     }
 
@@ -38,7 +38,7 @@ export async function qqFetcher(params: RequestParams): Promise<StandardGroupDat
             throw new Error('Failed to parse QQ Nuxt data.');
         }
 
-        const { groupinfo,  member_info } = parsedData;  // activity 这里用不上了
+        const { groupinfo,  member_info } = parsedData;
         const groupId = groupinfo.groupcode;
 
         const tags: StandardGroupData['tags'] = [];
@@ -60,8 +60,9 @@ export async function qqFetcher(params: RequestParams): Promise<StandardGroupDat
             name: group_name || groupinfo.name,
             avatarUrl: `https://p.qlogo.cn/gh/${groupId}/${groupId}/`, // 直接用最高清的通用接口
             memberCount: groupinfo.memberCnt,
+            memberAvatars: groupinfo.memberAvatars,
             tags: tags.length > 0 ? tags : undefined,
-            actionUrl: deeplink && authKey
+            url: deeplink && authKey
                 ? generateQQDeepLink(groupId, authKey)
                 : finalUrl,
         };

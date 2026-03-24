@@ -65,6 +65,7 @@ export async function GET(request: NextRequest) {
 
     try {
         const groupData = await getGroupData(params);
+        console.log(groupData);
 
         const svgString = await satori(
             <GroupCard

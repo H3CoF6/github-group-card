@@ -26,8 +26,9 @@ export interface StandardGroupData {
     avatarUrl: string;
     memberCount?: number;
     desc?: string;
+    memberAvatars?: string[];
+    url?: string;
 
-    actionUrl: string;
     tags?: Array<{ label: string; value: string | number; color?: string }>;
 }
 

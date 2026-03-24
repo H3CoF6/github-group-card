@@ -6,6 +6,7 @@ export interface QQParsedData {
         avatar: string;
         memberCnt: number;
         groupcode: string;
+        memberAvatars: string[];
     };
     activity?: Array<{ desc: string; count: number; percentage: number }>;
     member_info?: {
@@ -28,15 +29,15 @@ export function extractNuxtData(htmlStr: string): QQParsedData | null {
                 try {
                     const parsedObj = JSON.parse(item);
                     if (parsedObj && parsedObj.groupinfo && parsedObj.groupinfo.groupcode) {
+                        // console.log(parsedObj.groupinfo.memberAvatars);
                         return parsedObj as QQParsedData;
                     }
-                } catch (e) {
-
+                } catch  {
                 }
             }
         }
         return null;
-    } catch (error) {
+    } catch {
         return null;
     }
 }
